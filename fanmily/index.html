@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>饭米粒</title>
+    <script src="./lib/vue/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="./lib/bootstrap/css/bootstrap.min.css">
+    <script src="./lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="./lib/bootstrap-icons/bootstrap-icons.min.css">
+    <style>
+        [v-cloak] {display: none}
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: transparent;
+        }
+        #app {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        main {flex: 1;}
+        
+        /* 全屏背景容器 */
+        .fanmili-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -999;
+            background: linear-gradient(180deg, #0c304e 0%, #238296 50%, #c4eced 100%);
+            overflow: hidden;
+        }
+        /* 缓慢流动云海 */
+        .fanmili-cloud {
+            position: absolute;
+            width: 220%;
+            height: 60%;
+            background: radial-gradient(ellipse, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 65%);
+            filter: blur(40px);
+            animation: cloudMove 70s linear infinite;
+        }
+        .fanmili-cloud:nth-child(2) {
+            top: 30%;
+            animation-duration: 90s;
+            animation-direction: reverse;
+            opacity: 0.6;
+        }
+        .fanmili-cloud:nth-child(3) {
+            top: 55%;
+            animation-duration: 110s;
+            opacity: 0.5;
+        }
+        @keyframes cloudMove {
+            0% {transform: translateX(-25%);}
+            100% {transform: translateX(0%);}
+        }
+        .fanmili-streams {
+            position: absolute;
+            inset: 0;
+        }
+        .fanmili-stars {
+            position: absolute;
+            inset: 0;
+        }
+        .fanmili-star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%,100% {opacity:0.2;transform:scale(0.7);}
+            50% {opacity:1;transform:scale(1.1);}
+        }
+        @keyframes breathLight {
+            0%,100% {opacity:0.22;}
+            50% {opacity:0.72;}
+        }
+        @keyframes flowLine {
+            0% { stroke-dashoffset: 2400; }
+            100% { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+
+<body>
+<!-- 背景DOM -->
+<div class="fanmili-bg" id="bgRoot">
+    <div class="fanmili-cloud"></div>
+    <div class="fanmili-cloud"></div>
+    <div class="fanmili-cloud"></div>
+    <div class="fanmili-streams" id="streamBox"></div>
+    <div class="fanmili-stars" id="starBox"></div>
+</div>
+
+<div id="app" v-cloak>
+    <my-header title="🍚米粒"></my-header>
+    <main class="container py-8">
+        <br/>
+        <div class="row g-4">
+            <!-- JSON工具卡片 -->
+            <div class="col-md-6">
+                <div class="card" style="background:rgba(255,255,255,0.6); backdrop-filter:blur(12px);">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="card-title ms-3">JSON工具</h3>
+                        </div>
+                        <p class="card-text text-dark/70">在线JSON格式化、压缩、转换工具</p>
+                        <a href="./json" class="btn btn-primary mt-3">访问</a>
+                    </div>
+                </div>
+            </div>
+            <!-- 后管框架卡片 -->
+            <div class="col-md-6">
+                <div class="card" style="background:rgba(255,255,255,0.6); backdrop-filter:blur(12px);">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="card-title ms-3">后管框架</h3>
+                        </div>
+                        <p class="card-text text-dark/70">轻量级后台管理系统解决方案</p>
+                        <a href="./page/admin" class="btn btn-success mt-3">访问</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card" style="background:rgba(255,255,255,0.6); backdrop-filter:blur(12px);">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="card-title ms-3">HTTP工具</h3>
+                        </div>
+                        <p class="card-text text-dark/70">在线HTTP工具</p>
+                        <a href="./post.html" class="btn btn-primary mt-3">发送HTTP请求</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card" style="background:rgba(255,255,255,0.6); backdrop-filter:blur(12px);">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="card-title ms-3">英语文章</h3>
+                        </div>
+                        <p class="card-text text-dark/70">英语文章</p>
+                        <a href="./yinyu/wenzhan.html" class="btn btn-primary mt-3">5篇文章完成两千个单词</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <my-footer :copyright="copyright"></my-footer>
+</div>
+<script type="module">
+    import MyHeader from './components/MyHeader.js'
+    import MyFooter from './components/MyFooter.js'
+    const { createApp } = Vue
+    createApp({
+        data() { return { heroTitle: '', heroSubtitle: '', categories: [], copyright: '' } },
+        components: { MyHeader, MyFooter }
+    }).mount('#app')
+</script>
+<script>
+    (function(){
+        const streamBox = document.getElementById('streamBox');
+        const starBox = document.getElementById('starBox');
+        const CONFIG = {
+            paths: [
+                "M -10 860 Q 260 660 420 640 Q 740 620 920 720 Q 1100 680 1220 480 Q 1310 220 1650 80",
+                "M 20 810 Q 240 630 430 610 Q 760 590 940 690 Q 1120 640 1240 430 Q 1340 180 1680 50",
+                "M 60 770 Q 290 590 470 580 Q 800 560 970 660 Q 1160 600 1280 390 Q 1380 140 1700 30",
+                "M -40 900 Q 320 700 500 660 Q 840 640 1020 740 Q 1180 660 1300 440 Q 1390 160 1720 20",
+                "M 0 840 Q 200 620 380 600 Q 680 570 880 670 Q 1060 610 1180 400 Q 1280 120 1600 0",
+                "M 100 890 Q 360 680 540 630 Q 880 600 1060 710 Q 1240 630 1360 360 Q 1440 100 1740 -20"
+            ],
+            lightColor: "#64ffdd",
+            starCount: 120,
+            flowBaseSpeed: 13,
+            dashLength: 2400
+        };
+        CONFIG.paths.forEach((pathStr, idx)=>{
+            const svgStatic = createSvgLayer();
+            const pathStatic = createPath(pathStr, idx, false);
+            const delay = Math.random() * 4;
+            pathStatic.style.animation = `breathLight ${5+Math.random()*3}s ease-in-out infinite ${delay}s`;
+            svgStatic.appendChild(pathStatic);
+            streamBox.appendChild(svgStatic);
+            const svgFlow = createSvgLayer();
+            const pathFlow = createPath(pathStr, idx, true);
+            const speed = CONFIG.flowBaseSpeed + idx * 3.2;
+            pathFlow.style.strokeDasharray = CONFIG.dashLength;
+            const randomStart = Math.random() * CONFIG.dashLength;
+            pathFlow.style.strokeDashoffset = randomStart;
+            pathFlow.style.animation = `flowLine ${speed}s linear infinite`;
+            svgFlow.appendChild(pathFlow);
+            streamBox.appendChild(svgFlow);
+        });
+        for(let i=0;i<CONFIG.starCount;i++){
+            const star = document.createElement("div");
+            star.className = "fanmili-star";
+            const size = Math.random() * 3.9 + 0.3;
+            star.style.width = size+"px";
+            star.style.height = size+"px";
+            star.style.left = Math.random()*100+"%";
+            star.style.top = Math.random()*100+"%";
+            star.style.animationDelay = Math.random()*3+"s";
+            starBox.appendChild(star);
+        }
+        function createSvgLayer(){
+            const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+            svg.setAttribute("width","100%");
+            svg.setAttribute("height","100%");
+            svg.style.position = "absolute";
+            return svg;
+        }
+        function createPath(d, idx, isFlow){
+            const path = document.createElementNS("http://www.w3.org/2000/svg","path");
+            path.setAttribute("d", d);
+            path.setAttribute("stroke", CONFIG.lightColor);
+            path.setAttribute("fill", "none");
+            path.setAttribute("stroke-linecap", "round");
+            let width, blur, opacity;
+            if(idx === 0){
+                width = 7;
+                blur = isFlow ? "6px" : "12px";
+                opacity = isFlow ? 0.9 : 0.6;
+            }else if(idx ===1){
+                width = 3.2;
+                blur = isFlow ? "2.5px" : "7px";
+                opacity = isFlow ? 0.58 : 0.42;
+            }else{
+                width = 1.8;
+                blur = isFlow ? "1.2px" : "5px";
+                opacity = isFlow ? 0.35 : 0.24;
+            }
+            path.setAttribute("stroke-width", width);
+            path.style.filter = `blur(${blur})`;
+            path.style.opacity = opacity;
+            return path;
+        }
+    })();
+</script>
+</body>
+
+</html>
